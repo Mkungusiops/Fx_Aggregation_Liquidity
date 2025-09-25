@@ -1,0 +1,50 @@
+import React from 'react';
+import { Request, Offer } from '../types';
+
+type Match = {
+  request: Request;
+  candidates: Offer[];
+};
+
+const MatchList: React.FC<{ 
+  matches: Match[]; 
+  onTake: () => void;
+}> = ({ matches, onTake }) => {
+  return (
+    <div className="space-y-4">
+      {matches.map((match) => (
+        <div key={match.request.id} className="bg-white/90 rounded-xl p-4">
+          <div className="mb-3">
+            <h3 className="font-bold">Request {match.request.id}</h3>
+            <p className="text-sm">
+              ${match.request.amountUsd.toLocaleString()} • {match.request.corridor} • 
+              Max {match.request.maxSettlementHrs}h
+            </p>
+          </div>
+          
+          <div className="space-y-2">
+            <div className="text-sm font-semibold">Top Matches:</div>
+            {match.candidates.map((offer) => (
+              <div key={offer.id} className="flex justify-between items-center bg-black/5 p-2 rounded-lg">
+                <div>
+                  <div className="font-medium">{offer.lp}</div>
+                  <div className="text-xs">
+                    {offer.spreadBps} bps • {offer.settlementHrs}h • TI: {offer.trustIndex}
+                  </div>
+                </div>
+                <button 
+                  onClick={onTake}
+                  className="btn btn-primary text-xs py-1 px-3"
+                >
+                  Take Offer
+                </button>
+              </div>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+};
+
+export default MatchList;

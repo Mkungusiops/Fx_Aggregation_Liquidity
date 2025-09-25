@@ -1,0 +1,42 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root{ 
+  --black:#0b0b0c; 
+  --red:#e11d48; 
+  --bronze:#7a4b2a; 
+  --teal:#0f766e; 
+  --lime:#a3e635; 
+  --card:rgba(255,255,255,.85); 
+  --card-dark:rgba(17,17,17,.75); 
+}
+
+.glass{ 
+  backdrop-filter: blur(12px); 
+}
+
+.btn{ 
+  padding:.5rem .75rem; 
+  border-radius:.75rem; 
+  font-weight:600; 
+  transition:all .2s ease; 
+}
+
+.btn-primary{ 
+  background:var(--black); 
+  color:#fff; 
+}
+
+.btn-primary:hover{ 
+  background:#111827; 
+}
+
+.chip{ 
+  display:inline-flex; 
+  align-items:center; 
+  border-radius:9999px; 
+  padding:.25rem .625rem; 
+  font-size:.75rem; 
+  font-weight:700; 
+}
