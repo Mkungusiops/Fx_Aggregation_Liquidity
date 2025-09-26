@@ -1,7 +1,7 @@
 import React, { useMemo, useState } from "react";
 import { TabKey } from "./types";
 import { TABS, MOCK_COMPANIES, MOCK_CORRIDORS, MOCK_REQUESTS, MOCK_OFFERS, MOCK_COMMODITIES } from "./data";
-import { Card, LogoMark, Toggle } from "./components/UI";
+import { Card, LogoMark, Toggle, Modal } from "./components/UI";
 import CompanyTile from "./components/CompanyTile";
 import CorridorCard from "./components/CorridorCard";
 import CommodityMarket from "./components/CommodityMarket";
@@ -13,6 +13,7 @@ import Verification from "./components/Verification";
 import Accounts from "./components/Accounts";
 import EndToEnd from "./components/EndToEnd";
 import AIHub from "./components/AIHub";
+import { DealConsole, EscrowContractView, CompanyProfile } from "./components/ModalComponents";
 
 function App() {
   const [tab, setTab] = useState<TabKey>("marketplace");
@@ -237,71 +238,28 @@ function App() {
         )}
       </main>
 
-      {/* Deal Room Modal */}
+      {/* Liquidity Room Modal */}
       {showDealRoom && (
-        <div className="fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50">
-          <div 
-            className="glass rounded-2xl p-6 max-w-2xl w-full max-h-[90vh] overflow-y-auto"
-            style={{ background: darkMode ? "var(--card-dark)" : "var(--card)" }}
-          >
-            <div className="flex justify-between items-start mb-4">
-              <h2 className="text-xl font-bold">
-                Liquidity Deal Room {selectedCompany ? `- ${selectedCompany.name}` : ''}
-              </h2>
-              <button 
-                onClick={() => setShowDealRoom(false)}
-                className="text-2xl leading-none"
-              >
-                &times;
-              </button>
-            </div>
-            <p className="mb-4">
-              This is where deals are negotiated and finalized between parties.
-            </p>
-            <div className="flex justify-end">
-              <button 
-                onClick={() => setShowDealRoom(false)}
-                className="btn btn-primary"
-              >
-                Close
-              </button>
-            </div>
+        <Modal onClose={() => setShowDealRoom(false)} title="Liquidity Room – Deal Console">
+          <DealConsole selectedCompany={selectedCompany} escrowOn={escrowOn} />
+          <div className="mt-6">
+            <Card title="Smart Contract (Escrow)" subtitle="On‑chain view (USDT/fiat)">
+              <EscrowContractView company={selectedCompany} />
+            </Card>
           </div>
-        </div>
+        </Modal>
       )}
 
-      {/* Profile Modal */}
+      {/* Company Profile Modal */}
       {showProfileId && (
-        <div className="fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50">
-          <div 
-            className="glass rounded-2xl p-6 max-w-md w-full"
-            style={{ background: darkMode ? "var(--card-dark)" : "var(--card)" }}
-          >
-            <div className="flex justify-between items-start mb-4">
-              <h2 className="text-xl font-bold">
-                Company Profile - {companies.find(c => c.id === showProfileId)?.name}
-              </h2>
-              <button 
-                onClick={() => setShowProfileId(null)}
-                className="text-2xl leading-none"
-              >
-                &times;
-              </button>
-            </div>
-            <p className="mb-4">
-              Detailed profile information would be displayed here.
-            </p>
-            <div className="flex justify-end">
-              <button 
-                onClick={() => setShowProfileId(null)}
-                className="btn btn-primary"
-              >
-                Close
-              </button>
-            </div>
-          </div>
-        </div>
+        <Modal onClose={() => setShowProfileId(null)} title="Company Profile">
+          <CompanyProfile company={companies.find(c => c.id === showProfileId)!} />
+        </Modal>
       )}
+
+      <footer className="px-6 md:px-10 pb-10 pt-4 opacity-80 text-sm">
+        Built as a prototype • Colors: black, red, dark bronze • Background: teal→lime gradient
+      </footer>
     </div>
   );
 }

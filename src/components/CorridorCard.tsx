@@ -2,19 +2,17 @@ import React from 'react';
 import { Corridor } from '../types';
 
 const CorridorCard: React.FC<{ c: Corridor }> = ({ c }) => {
+  const color = c.activity > 70 ? "#e11d48" : c.activity > 40 ? "#7a4b2a" : "#0f766e";
   return (
-    <div className="bg-white/90 rounded-xl p-4 shadow-sm">
-      <div className="flex justify-between items-start mb-2">
-        <h3 className="font-bold">{c.pair}</h3>
-        <span className="chip bg-black/10">{c.premiumBps} bps</span>
+    <div className="rounded-2xl p-4 border border-black/10 bg-white/70 hover:shadow-lg transition">
+      <div className="flex items-center justify-between">
+        <div className="font-semibold">{c.pair}</div>
+        <span className="text-xs" style={{ color }}>{c.activity}%</span>
       </div>
-      <div className="w-full bg-gray-200 rounded-full h-2 mt-3">
-        <div
-          className="bg-[var(--red)] h-2 rounded-full"
-          style={{ width: `${c.activity}%` }}
-        ></div>
+      <div className="text-xs opacity-80">Premium vs official: {c.premiumBps} bps</div>
+      <div className="mt-3 h-2 rounded-full overflow-hidden bg-black/10">
+        <div className="h-full" style={{ width: `${c.activity}%`, background: color }} />
       </div>
-      <div className="text-xs mt-1 text-right">Activity: {c.activity}%</div>
     </div>
   );
 };

@@ -3,37 +3,21 @@ import { Commodity } from '../types';
 
 const CommodityMarket: React.FC<{ data: Commodity[] }> = ({ data }) => {
   return (
-    <div className="overflow-x-auto">
-      <table className="min-w-full bg-white/90 rounded-xl">
-        <thead>
-          <tr className="text-left text-sm">
-            <th className="p-3">Name</th>
-            <th className="p-3">Token</th>
-            <th className="p-3">Price Reference</th>
-            <th className="p-3">Status</th>
-          </tr>
-        </thead>
-        <tbody>
-          {data.map((item) => (
-            <tr key={item.id} className="border-t border-gray-200">
-              <td className="p-3 font-medium">{item.name}</td>
-              <td className="p-3">{item.token}</td>
-              <td className="p-3">{item.priceRef}</td>
-              <td className="p-3">
-                <span
-                  className={`chip ${
-                    item.eligible
-                      ? "bg-green-100 text-green-800"
-                      : "bg-gray-100 text-gray-800"
-                  }`}
-                >
-                  {item.eligible ? "Eligible" : "Pending"}
-                </span>
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+    <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+      {data.map(x => (
+        <div key={x.id} className="rounded-lg p-3 border bg-white/70">
+          <div className="flex items-center justify-between">
+            <div className="font-semibold">{x.name}</div>
+            <span className="text-xs opacity-70">{x.token}</span>
+          </div>
+          <div className="text-xs opacity-80">Eligible: {x.eligible ? "Yes" : "No"}</div>
+          <div className="text-xs opacity-80">Price Ref: {x.priceRef}</div>
+          <div className="flex gap-2 mt-2">
+            <button className="px-2 py-1 rounded-lg bg-black text-white text-xs">List as Collateral</button>
+            <button className="px-2 py-1 rounded-lg bg-[var(--red)] text-white text-xs">Settle with {x.token}</button>
+          </div>
+        </div>
+      ))}
     </div>
   );
 };

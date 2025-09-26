@@ -1,37 +1,107 @@
 import React from 'react';
 import { Card } from './UI';
 
-// Mock components for End-to-End tab
-const CrossBorderPanel = () => (
-  <div className="p-3 bg-gray-100 dark:bg-gray-800 rounded-lg">
-    <p className="text-center text-sm">Cross-Border Payment Interface</p>
-  </div>
-);
+const TransactionFlow = () => {
+  const steps = [
+    { k: 'Request', d: 'Corporate posts FX need (anonymized)' },
+    { k: 'Match', d: 'AI matches LP offers (price + trust)' },
+    { k: 'Escrow', d: 'Stablecoin/fiat locked in smart contract' },
+    { k: 'Settlement', d: 'Fiat via PSP / commodity token released' },
+    { k: 'Audit', d: 'On-chain record + compliance brief' },
+  ];
+  return (
+    <ol className="grid gap-3">
+      {steps.map((s, i) => (
+        <li key={s.k} className="rounded-xl p-3 border bg-white/70 flex items-center justify-between">
+          <div>
+            <div className="font-semibold">{i + 1}. {s.k}</div>
+            <div className="text-sm opacity-80">{s.d}</div>
+          </div>
+          <span className="chip" style={{ background: '#0f766e', color: 'white' }}>{i < steps.length - 1 ? '→' : '✓'}</span>
+        </li>
+      ))}
+    </ol>
+  );
+};
 
-const TradeFinancePanel = () => (
-  <div className="p-3 bg-gray-100 dark:bg-gray-800 rounded-lg">
-    <p className="text-center text-sm">Trade Finance Interface</p>
-  </div>
-);
+const SecurityStack = () => {
+  return (
+    <div className="grid gap-3 text-sm">
+      <div className="rounded-lg p-3 border bg-white/70">
+        <div className="font-semibold mb-1">AI Risk & Trust</div>
+        <div className="opacity-80 text-xs">Anomaly detection, counterparty graphs, continuous trust scoring</div>
+      </div>
+      <div className="rounded-lg p-3 border bg-white/70">
+        <div className="font-semibold mb-1">ZK Attestations</div>
+        <div className="opacity-80 text-xs">PoF/SoF proven without revealing sensitive docs</div>
+      </div>
+      <div className="rounded-lg p-3 border bg-white/70">
+        <div className="font-semibold mb-1">Audit & Trails</div>
+        <div className="opacity-80 text-xs">Signed logs, regulator export, immutable deal hash</div>
+      </div>
+    </div>
+  );
+};
 
-const SupplyChainPanel = () => (
-  <div className="p-3 bg-gray-100 dark:bg-gray-800 rounded-lg">
-    <p className="text-center text-sm">Supply Chain Interface</p>
-  </div>
-);
+const RevenueProcess = () => {
+  const rows = [
+    { k: 'Transaction Fee', v: '0.35% of notional' },
+    { k: 'Escrow Fee', v: '0.10% (min $500)' },
+    { k: 'Subscription', v: '$1,500 / month (pro tier)' },
+    { k: 'Listing & Priority', v: '$300 / mo' },
+    { k: 'Tokenization', v: '0.20% of asset value' },
+    { k: 'API & Reg Portals', v: 'tiered pricing' },
+  ];
+  return (
+    <div className="grid gap-2 text-sm">
+      {rows.map(r => (
+        <div key={r.k} className="flex items-center justify-between rounded-lg p-2 border bg-white/70">
+          <div className="font-medium">{r.k}</div>
+          <div className="opacity-80">{r.v}</div>
+        </div>
+      ))}
+    </div>
+  );
+};
+
+const ComplianceBrief = () => {
+  return (
+    <div className="grid gap-2 text-sm">
+      <div className="rounded-lg p-3 border bg-white/70">
+        <div className="font-semibold mb-1">Summary</div>
+        <div className="opacity-80 text-xs">Deal hash 0x9f…12ab • Parties masked • Escrow locked • No sanctions hits • PoF/SoF verified (ZK)</div>
+      </div>
+      <div className="rounded-lg p-3 border bg-white/70">
+        <div className="font-semibold mb-1">Documents</div>
+        <ul className="list-disc pl-6">
+          <li>KYC.zip (hash) • Bank letters (masked)</li>
+          <li>ZKP attestations • OSINT snapshot</li>
+        </ul>
+      </div>
+      <button className="px-3 py-2 rounded-xl bg-black text-white w-max">Export PDF</button>
+    </div>
+  );
+};
 
 const EndToEnd = () => {
   return (
-    <section className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-      <Card title="Cross-Border Payment" subtitle="Instant • Secure • Compliant">
-        <CrossBorderPanel />
-      </Card>
-      <Card title="Trade Finance" subtitle="Letters of Credit • Factoring • Forfaiting">
-        <TradeFinancePanel />
-      </Card>
-      <Card title="Supply Chain" subtitle="Tracking • Financing • Automation">
-        <SupplyChainPanel />
-      </Card>
+    <section className="grid grid-cols-1 xl:grid-cols-3 gap-6">
+      <div className="xl:col-span-2 grid gap-6">
+        <Card title="End‑to‑End Transaction" subtitle="From request → match → escrow → settlement → audit">
+          <TransactionFlow />
+        </Card>
+        <Card title="Security & Verification" subtitle="AI risk • ZK attestations • audit trail">
+          <SecurityStack />
+        </Card>
+      </div>
+      <aside className="grid gap-6">
+        <Card title="Revenue in this Flow" subtitle="Where the platform earns">
+          <RevenueProcess />
+        </Card>
+        <Card title="Compliance Bundle" subtitle="Generated brief for regulators & counsel">
+          <ComplianceBrief />
+        </Card>
+      </aside>
     </section>
   );
 };
