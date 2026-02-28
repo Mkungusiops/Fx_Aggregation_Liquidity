@@ -14,6 +14,7 @@ import Accounts from "./components/Accounts";
 import EndToEnd from "./components/EndToEnd";
 import AIHub from "./components/AIHub";
 import { DealConsole, EscrowContractView, CompanyProfile } from "./components/ModalComponents";
+import { DarkModeContext } from "./DarkModeContext";
 
 function App() {
   const [tab, setTab] = useState<TabKey>("marketplace");
@@ -49,8 +50,9 @@ function App() {
   );
 
   return (
+    <DarkModeContext.Provider value={darkMode}>
     <div
-      className={"min-h-screen w-full " + (darkMode ? "bg-[#0b0b0c] text-white" : "bg-white text-black")}
+      className={"min-h-screen w-full " + (darkMode ? "dark-mode bg-[#0b0b0c] text-gray-100" : "bg-white text-black")}
       style={{
         backgroundImage: darkMode
           ? undefined
@@ -73,7 +75,7 @@ function App() {
               >
                 FX Aggregation & Liquidity Platform
               </h1>
-              <p className="text-sm opacity-80">
+              <p className={`text-sm ${darkMode ? "text-gray-400" : "text-black/70"}`}>
                 Marketplace • Liquidity Room • Escrow • Command Centre • Verification
               </p>
             </div>
@@ -100,7 +102,7 @@ function App() {
               className={`px-4 py-2 rounded-xl text-sm font-semibold transition ${
                 tab === t.key
                   ? "bg-[var(--red)] text-white"
-                  : "bg-transparent hover:bg-black/10"
+                  : darkMode ? "bg-transparent hover:bg-white/10 text-gray-300" : "bg-transparent hover:bg-black/10"
               }`}
             >
               {t.label}
@@ -257,10 +259,11 @@ function App() {
         </Modal>
       )}
 
-      <footer className="px-6 md:px-10 pb-10 pt-4 opacity-80 text-sm">
+      <footer className={`px-6 md:px-10 pb-10 pt-4 text-sm ${darkMode ? "text-gray-400" : "text-black/70"}`}>
         Built as a prototype • Colors: black, red, dark bronze • Background: teal→lime gradient
       </footer>
     </div>
+    </DarkModeContext.Provider>
   );
 }
 

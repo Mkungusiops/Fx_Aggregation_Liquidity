@@ -1,8 +1,10 @@
 import React from 'react';
 import { Card } from './UI';
 import { MOCK_COMPANIES, MOCK_OFFERS, MOCK_REQUESTS } from '../data';
+import { useDark } from '../DarkModeContext';
 
 const AgentsGrid = () => {
+  const dark = useDark();
   const items = [
     { k: 'Matcher', d: 'Routes requests ↔ offers by price/trust', t: 'Agent' },
     { k: 'RiskWatch', d: 'Fraud, PEP, sanctions, velocity anomalies', t: 'Agent' },
@@ -13,9 +15,9 @@ const AgentsGrid = () => {
   return (
     <div className="grid sm:grid-cols-2 gap-3">
       {items.map(x => (
-        <div key={x.k} className="rounded-lg p-3 border bg-white/70">
-          <div className="font-semibold">{x.k} <span className="text-xs opacity-60">({x.t})</span></div>
-          <div className="text-xs opacity-80">{x.d}</div>
+        <div key={x.k} className={`rounded-lg p-3 border ${dark ? "border-white/10 bg-white/5" : "bg-white/70"}`}>
+          <div className="font-semibold">{x.k} <span className={`text-xs ${dark ? "text-gray-500" : "text-black/50"}`}>({x.t})</span></div>
+          <div className={`text-xs ${dark ? "text-gray-400" : "text-black/70"}`}>{x.d}</div>
           <button className="mt-2 px-2 py-1 rounded-lg bg-[var(--red)] text-white text-xs">Run</button>
         </div>
       ))}
@@ -24,19 +26,21 @@ const AgentsGrid = () => {
 };
 
 const IntegrationsGrid = () => {
+  const dark = useDark();
   const items = [
     'PSPs (cash-in/out)', 'Remitters', 'Stablecoin issuers', 'KYC/AML providers', 'Sanctions lists', 'Chains (ETH/Polygon)', 'Banks (Day 2)'
   ];
   return (
     <div className="grid sm:grid-cols-2 gap-2 text-sm">
       {items.map(i => (
-        <div key={i} className="rounded-lg p-2 border bg-white/70">{i}</div>
+        <div key={i} className={`rounded-lg p-2 border ${dark ? "border-white/10 bg-white/5" : "bg-white/70"}`}>{i}</div>
       ))}
     </div>
   );
 };
 
 const CrawlerPanelCompact = () => {
+  const dark = useDark();
   return (
     <div className="grid gap-2 text-xs">
       <div className="flex flex-wrap gap-2">
@@ -44,7 +48,7 @@ const CrawlerPanelCompact = () => {
           <span key={k} className="chip" style={{ background: '#0f766e', color: 'white' }}>{k}</span>
         ))}
       </div>
-      <div className="rounded-lg p-3 border bg-white/70">
+      <div className={`rounded-lg p-3 border ${dark ? "border-white/10 bg-white/5" : "bg-white/70"}`}>
         <div className="font-semibold mb-1">Latest Signals</div>
         <ul className="space-y-1">
           <li>✔️ Registry match found for <b>Acme Exports Ltd</b> (Malawi) • reg#: MW‑129033</li>
@@ -59,6 +63,7 @@ const CrawlerPanelCompact = () => {
 };
 
 const SelfTests = () => {
+  const dark = useDark();
   const tests: { name: string; ok: boolean; note?: string }[] = [
     { name: 'MOCK_COMPANIES present', ok: Array.isArray(MOCK_COMPANIES) && MOCK_COMPANIES.length >= 6, note: '≥6 companies' },
     { name: 'MOCK_OFFERS present', ok: Array.isArray(MOCK_OFFERS) && MOCK_OFFERS.length >= 6, note: '≥6 offers' },
@@ -69,9 +74,13 @@ const SelfTests = () => {
   return (
     <div className="grid gap-2">
       {tests.map(t => (
-        <div key={t.name} className={`rounded-lg p-2 border ${t.ok ? 'bg-green-50 border-green-300' : 'bg-red-50 border-red-300'}`}>
+        <div key={t.name} className={`rounded-lg p-2 border ${
+          t.ok
+            ? dark ? 'bg-green-900/30 border-green-700 text-green-300' : 'bg-green-50 border-green-300'
+            : dark ? 'bg-red-900/30 border-red-700 text-red-300' : 'bg-red-50 border-red-300'
+        }`}>
           <div className="text-sm font-medium">{t.ok ? 'PASS' : 'FAIL'} • {t.name}</div>
-          {t.note && <div className="text-xs opacity-70">{t.note}</div>}
+          {t.note && <div className={`text-xs ${dark ? "text-gray-400" : "text-black/60"}`}>{t.note}</div>}
         </div>
       ))}
     </div>

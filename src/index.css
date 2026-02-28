@@ -32,11 +32,20 @@
   background:#111827; 
 }
 
-.chip{ 
-  display:inline-flex; 
-  align-items:center; 
-  border-radius:9999px; 
-  padding:.25rem .625rem; 
-  font-size:.75rem; 
-  font-weight:700; 
+.chip{
+  display:inline-flex;
+  align-items:center;
+  border-radius:9999px;
+  padding:.25rem .625rem;
+  font-size:.75rem;
+  font-weight:700;
+}
+
+/* Dark mode overrides – applied when .dark-mode is on the root */
+.dark-mode .btn-primary{
+  background:#e5e7eb;
+  color:#0b0b0c;
+}
+.dark-mode .btn-primary:hover{
+  background:#fff;
 }

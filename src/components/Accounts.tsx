@@ -1,16 +1,9 @@
 import React from 'react';
-import { Card } from './UI';
-
-const Field = ({ label, value }: { label: string; value: string }) => {
-  return (
-    <div className="grid gap-1">
-      <div className="text-xs opacity-70">{label}</div>
-      <div className="px-3 py-2 rounded-lg border bg-white/80">{value}</div>
-    </div>
-  );
-};
+import { Card, Field } from './UI';
+import { useDark } from '../DarkModeContext';
 
 const OrganisationAccount = () => {
+  const dark = useDark();
   return (
     <div className="grid gap-4 text-sm">
       <div className="grid md:grid-cols-2 gap-3">
@@ -19,13 +12,13 @@ const OrganisationAccount = () => {
         <Field label="Trust Index" value="92" />
         <Field label="Limits" value="$5m / day" />
       </div>
-      <div className="rounded-lg p-3 border bg-white/70">
+      <div className={`rounded-lg p-3 border ${dark ? "border-white/10 bg-white/5" : "bg-white/70"}`}>
         <div className="font-semibold mb-1">Corridors</div>
         <div className="flex flex-wrap gap-2">
           {["MWK↔MZN", "KES↔ZAR", "MWK↔ZAR"].map(c => <span key={c} className="chip" style={{ background: '#7a4b2a', color: 'white' }}>{c}</span>)}
         </div>
       </div>
-      <div className="rounded-lg p-3 border bg-white/70">
+      <div className={`rounded-lg p-3 border ${dark ? "border-white/10 bg-white/5" : "bg-white/70"}`}>
         <div className="font-semibold mb-1">Documents</div>
         <ul className="list-disc pl-6">
           <li>Certificate of Inc • KYC.zip (hash: 0x…91ab)</li>
@@ -38,6 +31,7 @@ const OrganisationAccount = () => {
 };
 
 const LiquidityAccount = () => {
+  const dark = useDark();
   return (
     <div className="grid gap-4 text-sm">
       <div className="grid md:grid-cols-3 gap-3">
@@ -45,7 +39,7 @@ const LiquidityAccount = () => {
         <Field label="Auto‑Match" value="Spread ≤ 200 bps" />
         <Field label="Settle" value="≤ 24h" />
       </div>
-      <div className="rounded-lg p-3 border bg-white/70">
+      <div className={`rounded-lg p-3 border ${dark ? "border-white/10 bg-white/5" : "bg-white/70"}`}>
         <div className="font-semibold mb-1">Pools</div>
         <ul className="list-disc pl-6">
           <li>USDT $3.5m → ZMW</li>
@@ -53,15 +47,16 @@ const LiquidityAccount = () => {
           <li>USD $0.9m → ZAR</li>
         </ul>
       </div>
-      <div className="rounded-lg p-3 border bg-white/70">
+      <div className={`rounded-lg p-3 border ${dark ? "border-white/10 bg-white/5" : "bg-white/70"}`}>
         <div className="font-semibold mb-1">Risk & Yield</div>
-        <div className="text-xs opacity-80">Historical default 0.0% • Avg. net spread 185 bps</div>
+        <div className={`text-xs ${dark ? "text-gray-400" : "text-black/70"}`}>Historical default 0.0% • Avg. net spread 185 bps</div>
       </div>
     </div>
   );
 };
 
 const CommodityStakeholder = () => {
+  const dark = useDark();
   return (
     <div className="grid gap-4 text-sm">
       <div className="grid md:grid-cols-3 gap-3">
@@ -69,9 +64,9 @@ const CommodityStakeholder = () => {
         <Field label="Eligible Assets" value="Gold, Copper" />
         <Field label="Settlement Pref" value="Tokenized (on‑chain)" />
       </div>
-      <div className="rounded-lg p-3 border bg-white/70">
+      <div className={`rounded-lg p-3 border ${dark ? "border-white/10 bg-white/5" : "bg-white/70"}`}>
         <div className="font-semibold mb-1">Collateralization</div>
-        <div className="text-xs opacity-80">Vault certs → tokenization → escrow link → release on fiat confirmation</div>
+        <div className={`text-xs ${dark ? "text-gray-400" : "text-black/70"}`}>Vault certs → tokenization → escrow link → release on fiat confirmation</div>
       </div>
     </div>
   );

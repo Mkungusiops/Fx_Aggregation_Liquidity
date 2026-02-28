@@ -1,7 +1,9 @@
 import React from 'react';
 import { Card } from './UI';
+import { useDark } from '../DarkModeContext';
 
 const TransactionFlow = () => {
+  const dark = useDark();
   const steps = [
     { k: 'Request', d: 'Corporate posts FX need (anonymized)' },
     { k: 'Match', d: 'AI matches LP offers (price + trust)' },
@@ -12,10 +14,10 @@ const TransactionFlow = () => {
   return (
     <ol className="grid gap-3">
       {steps.map((s, i) => (
-        <li key={s.k} className="rounded-xl p-3 border bg-white/70 flex items-center justify-between">
+        <li key={s.k} className={`rounded-xl p-3 border flex items-center justify-between ${dark ? "border-white/10 bg-white/5" : "bg-white/70"}`}>
           <div>
             <div className="font-semibold">{i + 1}. {s.k}</div>
-            <div className="text-sm opacity-80">{s.d}</div>
+            <div className={`text-sm ${dark ? "text-gray-400" : "text-black/70"}`}>{s.d}</div>
           </div>
           <span className="chip" style={{ background: '#0f766e', color: 'white' }}>{i < steps.length - 1 ? '→' : '✓'}</span>
         </li>
@@ -25,25 +27,27 @@ const TransactionFlow = () => {
 };
 
 const SecurityStack = () => {
+  const dark = useDark();
   return (
     <div className="grid gap-3 text-sm">
-      <div className="rounded-lg p-3 border bg-white/70">
+      <div className={`rounded-lg p-3 border ${dark ? "border-white/10 bg-white/5" : "bg-white/70"}`}>
         <div className="font-semibold mb-1">AI Risk & Trust</div>
-        <div className="opacity-80 text-xs">Anomaly detection, counterparty graphs, continuous trust scoring</div>
+        <div className={`text-xs ${dark ? "text-gray-400" : "text-black/70"}`}>Anomaly detection, counterparty graphs, continuous trust scoring</div>
       </div>
-      <div className="rounded-lg p-3 border bg-white/70">
+      <div className={`rounded-lg p-3 border ${dark ? "border-white/10 bg-white/5" : "bg-white/70"}`}>
         <div className="font-semibold mb-1">ZK Attestations</div>
-        <div className="opacity-80 text-xs">PoF/SoF proven without revealing sensitive docs</div>
+        <div className={`text-xs ${dark ? "text-gray-400" : "text-black/70"}`}>PoF/SoF proven without revealing sensitive docs</div>
       </div>
-      <div className="rounded-lg p-3 border bg-white/70">
+      <div className={`rounded-lg p-3 border ${dark ? "border-white/10 bg-white/5" : "bg-white/70"}`}>
         <div className="font-semibold mb-1">Audit & Trails</div>
-        <div className="opacity-80 text-xs">Signed logs, regulator export, immutable deal hash</div>
+        <div className={`text-xs ${dark ? "text-gray-400" : "text-black/70"}`}>Signed logs, regulator export, immutable deal hash</div>
       </div>
     </div>
   );
 };
 
 const RevenueProcess = () => {
+  const dark = useDark();
   const rows = [
     { k: 'Transaction Fee', v: '0.35% of notional' },
     { k: 'Escrow Fee', v: '0.10% (min $500)' },
@@ -55,9 +59,9 @@ const RevenueProcess = () => {
   return (
     <div className="grid gap-2 text-sm">
       {rows.map(r => (
-        <div key={r.k} className="flex items-center justify-between rounded-lg p-2 border bg-white/70">
+        <div key={r.k} className={`flex items-center justify-between rounded-lg p-2 border ${dark ? "border-white/10 bg-white/5" : "bg-white/70"}`}>
           <div className="font-medium">{r.k}</div>
-          <div className="opacity-80">{r.v}</div>
+          <div className={dark ? "text-gray-400" : "text-black/70"}>{r.v}</div>
         </div>
       ))}
     </div>
@@ -65,13 +69,14 @@ const RevenueProcess = () => {
 };
 
 const ComplianceBrief = () => {
+  const dark = useDark();
   return (
     <div className="grid gap-2 text-sm">
-      <div className="rounded-lg p-3 border bg-white/70">
+      <div className={`rounded-lg p-3 border ${dark ? "border-white/10 bg-white/5" : "bg-white/70"}`}>
         <div className="font-semibold mb-1">Summary</div>
-        <div className="opacity-80 text-xs">Deal hash 0x9f…12ab • Parties masked • Escrow locked • No sanctions hits • PoF/SoF verified (ZK)</div>
+        <div className={`text-xs ${dark ? "text-gray-400" : "text-black/70"}`}>Deal hash 0x9f…12ab • Parties masked • Escrow locked • No sanctions hits • PoF/SoF verified (ZK)</div>
       </div>
-      <div className="rounded-lg p-3 border bg-white/70">
+      <div className={`rounded-lg p-3 border ${dark ? "border-white/10 bg-white/5" : "bg-white/70"}`}>
         <div className="font-semibold mb-1">Documents</div>
         <ul className="list-disc pl-6">
           <li>KYC.zip (hash) • Bank letters (masked)</li>
